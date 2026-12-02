@@ -1719,7 +1719,7 @@
             }).join('');
         }
 
-        function formatThaiMonthOnly(batchKey) {
+        function formatThaiMonthLabel(batchKey) {
             const thaiMonths = [
                 'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
                 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
@@ -1738,10 +1738,10 @@
                 const monthIdx = Number(weekMatch[2]) - 1;
                 const yearNum = Number(weekMatch[3]);
                 const monthName = thaiMonths[monthIdx] || weekMatch[2];
-                return `${monthName} ${yearNum}`;
+                return `${monthName} ${yearNum} (${batchKey})`;
             }
 
-            return '';
+            return String(batchKey || '');
         }
 
         function escapeHtmlCell(val) {
@@ -1754,10 +1754,7 @@
 
         window.exportBatchCSV = function(batchKey) {
             const items = allCheckins.filter(r => getBatchKey(r.date, batchTab) === batchKey);
-            const monthText = formatThaiMonthOnly(batchKey);
-            // ถ้าอยากให้เป็น "รายงานรายเดือน" เฉยๆ เหมือนในภาพ ให้ใช้ `รายงานรายเดือน`
-            // ถ้าอยากให้มีชื่อเดือนต่อท้ายด้วย ให้ใช้ monthText ? `รายงานรายเดือน ${monthText}` : 'รายงานรายเดือน'
-            const titleText = 'รายงานรายเดือน';
+            const titleText = `รายงานรายเดือน ${formatThaiMonthLabel(batchKey)}`;
 
             const rowsHtml = items.map(r => {
                 const s = SCHOOLS.find(x => x.id === r.school);
@@ -1797,15 +1794,15 @@
                 <body>
                     <table>
                         <tr>
-                            <td colspan="6" style="border:1px solid #CBD5E1; font-size:15px; font-weight:normal; text-align:center; padding:10px 16px;">${escapeHtmlCell(titleText)}</td>
+                            <td colspan="6" style="border:1px solid #7E22CE; background-color:#F3E8FF; color:#4C1D95; font-size:15px; font-weight:bold; text-align:center; padding:10px 16px; white-space:nowrap;">${escapeHtmlCell(titleText)}</td>
                         </tr>
-                        <tr>
-                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; font-weight:normal; white-space:nowrap;">วันที่</th>
-                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; font-weight:normal; white-space:nowrap;">ชั้นปี</th>
-                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; font-weight:normal; white-space:nowrap;">รหัสสำนัก</th>
-                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; font-weight:normal; white-space:nowrap;">ชื่อสำนักวิชา</th>
-                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; font-weight:normal; white-space:nowrap;">บริการที่ใช้</th>
-                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; font-weight:normal; white-space:nowrap;">ความพึงพอใจ</th>
+                        <tr style="background-color:#EDE9FE; color:#3B0764; font-weight:bold;">
+                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; white-space:nowrap;">วันที่</th>
+                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; white-space:nowrap;">ชั้นปี</th>
+                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; white-space:nowrap;">รหัสสำนัก</th>
+                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; white-space:nowrap;">ชื่อสำนักวิชา</th>
+                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; white-space:nowrap;">บริการที่ใช้</th>
+                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; white-space:nowrap;">ความพึงพอใจ</th>
                         </tr>
                         ${rowsHtml}
                     </table>
