@@ -1720,16 +1720,16 @@
         }
 
         function formatThaiMonthLabel(batchKey) {
-            const match = String(batchKey || '').match(/^(\d{4})-(\d{2})$/);
             const thaiMonths = [
                 'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
                 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
             ];
 
-            if (match) {
-                const yearNum = Number(match[1]);
-                const monthIdx = Number(match[2]) - 1;
-                const monthName = thaiMonths[monthIdx] || match[2];
+            const monthMatch = String(batchKey || '').match(/^(\d{4})-(\d{2})$/);
+            if (monthMatch) {
+                const yearNum = Number(monthMatch[1]);
+                const monthIdx = Number(monthMatch[2]) - 1;
+                const monthName = thaiMonths[monthIdx] || monthMatch[2];
                 return `${monthName} ${yearNum}`;
             }
 
@@ -1738,63 +1738,94 @@
                 const monthIdx = Number(weekMatch[2]) - 1;
                 const yearNum = Number(weekMatch[3]);
                 const monthName = thaiMonths[monthIdx] || weekMatch[2];
-                return `${monthName} ${yearNum}`;
+                return `${monthName} ${yearNum} (${batchKey})`;
             }
 
             return String(batchKey || '');
         }
 
+        function escapeHtmlCell(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&')
+                .replace(/</g, '<')
+                .replace(/>/g, '>')
+                .replace(/"/g, '"');
+        }
+
         window.exportBatchCSV = function(batchKey) {
             const items = allCheckins.filter(r => getBatchKey(r.date, batchTab) === batchKey);
-            const monthLabel = formatThaiMonthLabel(batchKey);
-            const topCols = [
-                'รายงานรายเดือน',
-                monthLabel,
-                'Smile & Smart Center',
-                'รายงานรายเดือน',
-                monthLabel,
-                'Smile & Smart Center'
-            ];
+            const titleText = `รายงานรายเดือน ${formatThaiMonthLabel(batchKey)}`;
 
-            const escapeCSV = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
-
-            let csv = "\uFEFF";
-            // แถวบนสุดครบทั้ง 6 คอลัมน์
-            csv += topCols.map(escapeCSV).join(',') + "\n";
-            // หัวตาราง 6 คอลัมน์ถัดลงมา
-            csv += `วันที่,ชั้นปี,รหัสสำนัก,ชื่อสำนักวิชา,บริการที่ใช้,ความพึงพอใจ\n`;
-
-            items.forEach(r => {
+            const rowsHtml = items.map(r => {
                 const s = SCHOOLS.find(x => x.id === r.school);
                 const y = YEARS.find(x => x.id === r.year);
                 const srvNames = Array.isArray(r.services)
                     ? r.services.map(id => {
                         const found = SERVICES.find(item => item.id === id);
                         return found ? found.th : id;
-                    }).join('; ')
-                    : '';
+                    }).join(', ')
+                    : '-';
                 const satObj = SATISFACTION_LEVELS.find(lv => lv.score === Number(r.satisfaction));
                 const satLabel = satObj ? `${satObj.label} (${satObj.score}/5)` : (r.satisfaction ? `${r.satisfaction}/5` : '-');
 
-                csv += [
-                    escapeCSV(r.date),
-                    escapeCSV(y ? y.label : r.year),
-                    escapeCSV(r.school),
-                    escapeCSV(s ? s.full : r.school),
-                    escapeCSV(srvNames),
-                    escapeCSV(satLabel)
-                ].join(',') + "\n";
-            });
+                return `
+                    <tr>
+                        <td style="border:1px solid #CBD5E1; padding:8px 12px; text-align:center; white-space:nowrap;">${escapeHtmlCell(r.date)}</td>
+                        <td style="border:1px solid #CBD5E1; padding:8px 12px; text-align:center; white-space:nowrap;">${escapeHtmlCell(y ? y.label : r.year)}</td>
+                        <td style="border:1px solid #CBD5E1; padding:8px 12px; text-align:center; white-space:nowrap;">${escapeHtmlCell(r.school)}</td>
+                        <td style="border:1px solid #CBD5E1; padding:8px 12px; min-width:220px;">${escapeHtmlCell(s ? s.full : r.school)}</td>
+                        <td style="border:1px solid #CBD5E1; padding:8px 12px; min-width:260px;">${escapeHtmlCell(srvNames || '-')}</td>
+                        <td style="border:1px solid #CBD5E1; padding:8px 12px; text-align:center; white-space:nowrap;">${escapeHtmlCell(satLabel)}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const tableHtml = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                      xmlns:x="urn:schemas-microsoft-com:office:excel"
+                      xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="UTF-8">
+                    <style>
+                        table { border-collapse: collapse; width: 100%; font-family: 'Prompt', 'Tahoma', sans-serif; }
+                        td, th { vertical-align: middle; word-wrap: break-word; }
+                    </style>
+                </head>
+                <body>
+                    <table>
+                        <tr>
+                            <td colspan="6" style="border:1px solid #7E22CE; background-color:#F3E8FF; color:#4C1D95; font-size:16px; font-weight:bold; text-align:center; padding:12px 16px;">
+                                ${escapeHtmlCell(titleText)}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="6" style="border:1px solid #9333EA; background-color:#FAF5FF; color:#334155; font-size:12px; font-weight:bold; text-align:center; padding:8px 12px;">
+                                วันที่ | ชั้นปี | รหัสสำนัก | ชื่อสำนักวิชา | บริการใช้ | ความพึงพอใจ
+                            </td>
+                        </tr>
+                        <tr style="background-color:#EDE9FE; color:#3B0764; font-weight:bold;">
+                            <th style="border:1px solid #CBD5E1; padding:10px 12px; text-align:center; white-space:nowrap;">วันที่</th>
+                            <th style="border:1px solid #CBD5E1; padding:10px 12px; text-align:center; white-space:nowrap;">ชั้นปี</th>
+                            <th style="border:1px solid #CBD5E1; padding:10px 12px; text-align:center; white-space:nowrap;">รหัสสำนัก</th>
+                            <th style="border:1px solid #CBD5E1; padding:10px 12px; text-align:left; min-width:220px;">ชื่อสำนักวิชา</th>
+                            <th style="border:1px solid #CBD5E1; padding:10px 12px; text-align:left; min-width:260px;">บริการที่ใช้</th>
+                            <th style="border:1px solid #CBD5E1; padding:10px 12px; text-align:center; white-space:nowrap;">ความพึงพอใจ</th>
+                        </tr>
+                        ${rowsHtml}
+                    </table>
+                </body>
+                </html>
+            `;
 
             const safeFileName = String(batchKey).replace(/[\\/:*?"<>|]/g, '_');
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const blob = new Blob(["\uFEFF", tableHtml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `SMINE_SMART_${safeFileName}.csv`;
+            a.download = `SMINE_SMART_${safeFileName}.xls`;
             a.click();
             URL.revokeObjectURL(url);
-            showToast('📥', 'ดาวน์โหลดไฟล์ CSV เรียบร้อยแล้ว');
+            showToast('📥', 'ดาวน์โหลดตารางเรียบร้อยแล้ว');
         };
         // ---------------------------------------------------------
         // 6. VIEW SWITCHING, ADMIN GATE & TOAST
