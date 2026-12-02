@@ -1721,13 +1721,13 @@
 
         window.exportBatchCSV = function(batchKey) {
             const items = allCheckins.filter(r => getBatchKey(r.date, batchTab) === batchKey);
-            const title = `รายงานสรุปการเข้าใช้บริการศูนย์ Smile & Smart Center (${batchKey})`;
-            const generatedAt = `วันที่ส่งออก: ${getTodayDateString()} | จำนวนรายการทั้งหมด: ${items.length} รายการ`;
+            const periodLabel = batchTab === 'monthly'
+                ? `เดือน ${batchKey}`
+                : `ช่วง (${batchKey})`;
+            const bannerTitle = `แบบสำรวจของ${periodLabel} ของศูนย์ Smile & Smart Center`;
 
             let csv = "\uFEFF";
-            csv += `"${title.replace(/"/g, '""')}"\n`;
-            csv += `"${generatedAt.replace(/"/g, '""')}"\n`;
-            csv += `\n`;
+            csv += `"${bannerTitle.replace(/"/g, '""')}","","","","",""\n`;
             csv += `วันที่,ชั้นปี,รหัสสำนัก,ชื่อสำนักวิชา,บริการที่ใช้,ความพึงพอใจ\n`;
 
             items.forEach(r => {
