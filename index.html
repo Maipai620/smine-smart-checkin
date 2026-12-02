@@ -989,21 +989,25 @@
         ];
 
         const SCHOOLS = [
-            { id: 'ENG', short: 'วิศวกรรมฯ', full: 'วิศวกรรมศาสตร์และเทคโนโลยี', icon: '🤖', bg: 'bg-orange-50', bar: '#FB923C' },
-            { id: 'INF', short: 'สารสนเทศฯ', full: 'สารสนเทศศาสตร์', icon: '💻', bg: 'bg-sky-50', bar: '#38BDF8' },
-            { id: 'SCI', short: 'วิทยาศาสตร์', full: 'วิทยาศาสตร์', icon: '🧪', bg: 'bg-indigo-50', bar: '#818CF8' },
             { id: 'MGT', short: 'การจัดการ', full: 'การจัดการ', icon: '💼', bg: 'bg-amber-50', bar: '#FBBF24' },
-            { id: 'POL', short: 'รัฐศาสตร์ฯ', full: 'รัฐศาสตร์และรัฐประศาสนศาสตร์', icon: '⚖️', bg: 'bg-red-50', bar: '#F87171' },
-            { id: 'LIB', short: 'ศิลปศาสตร์', full: 'ศิลปศาสตร์', icon: '🎨', bg: 'bg-pink-50', bar: '#F472B6' },
+            { id: 'ACC', short: 'บัญชีฯ/การเงิน', full: 'การบัญชีและการเงิน', icon: '📊', bg: 'bg-emerald-50', bar: '#10B981' },
             { id: 'NUR', short: 'พยาบาลศาสตร์', full: 'พยาบาลศาสตร์', icon: '🩺', bg: 'bg-rose-50', bar: '#FB7185' },
-            { id: 'MED', short: 'แพทยศาสตร์', full: 'แพทยศาสตร์', icon: '🏥', bg: 'bg-emerald-50', bar: '#34D399' },
-            { id: 'PHA', short: 'เภสัชศาสตร์', full: 'เภสัชศาสตร์', icon: '💊', bg: 'bg-teal-50', bar: '#2DD4BF' },
+            { id: 'POL', short: 'รัฐศาสตร์ฯ', full: 'รัฐศาสตร์และรัฐประศาสนศาสตร์', icon: '⚖️', bg: 'bg-red-50', bar: '#F87171' },
+            { id: 'LAW', short: 'นิติศาสตร์', full: 'นิติศาสตร์', icon: '🔨', bg: 'bg-purple-50', bar: '#C084FC' },
+            { id: 'SCI', short: 'วิทยาศาสตร์', full: 'วิทยาศาสตร์', icon: '🧪', bg: 'bg-indigo-50', bar: '#818CF8' },
+            { id: 'ENG', short: 'วิศวกรรมฯ', full: 'วิศวกรรมศาสตร์และเทคโนโลยี', icon: '🤖', bg: 'bg-orange-50', bar: '#FB923C' },
+            { id: 'EDU', short: 'ครุฯ/ศิลปศาสตร์', full: 'ครุศาสตร์และศิลปศาสตร์', icon: '🎨', bg: 'bg-pink-50', bar: '#F472B6' },
+            { id: 'ARC', short: 'สถาปัตย์ฯ', full: 'สถาปัตยกรรมศาสตร์และการออกแบบ', icon: '🏛️', bg: 'bg-yellow-50', bar: '#FACC15' },
             { id: 'AHS', short: 'สหเวชศาสตร์', full: 'สหเวชศาสตร์', icon: '🔬', bg: 'bg-cyan-50', bar: '#22D3EE' },
             { id: 'PUH', short: 'สาธารณสุขฯ', full: 'สาธารณสุขศาสตร์', icon: '🛡️', bg: 'bg-lime-50', bar: '#A3E635' },
-            { id: 'ARC', short: 'สถาปัตย์ฯ', full: 'สถาปัตยกรรมศาสตร์และการออกแบบ', icon: '🏛️', bg: 'bg-yellow-50', bar: '#FACC15' },
+            { id: 'INF', short: 'สารสนเทศฯ', full: 'สารสนเทศศาสตร์', icon: '💻', bg: 'bg-sky-50', bar: '#38BDF8' },
             { id: 'AGR', short: 'เกษตรฯ/อาหาร', full: 'เทคโนโลยีการเกษตรและอุตสาหกรรมอาหาร', icon: '🌱', bg: 'bg-green-50', bar: '#4ADE80' },
-            { id: 'WIC', short: 'นานาชาติ', full: 'วิทยาลัยนานาชาติ', icon: '🌍', bg: 'bg-blue-50', bar: '#60A5FA' },
-            { id: 'LAW', short: 'นิติศาสตร์', full: 'นิติศาสตร์', icon: '🔨', bg: 'bg-purple-50', bar: '#C084FC' }
+            { id: 'PHA', short: 'เภสัชศาสตร์', full: 'เภสัชศาสตร์', icon: '💊', bg: 'bg-teal-50', bar: '#2DD4BF' },
+            { id: 'MED', short: 'แพทยศาสตร์', full: 'แพทยศาสตร์', icon: '🏥', bg: 'bg-red-50', bar: '#EF4444' },
+            { id: 'VET', short: 'สัตวแพทย์ฯ', full: 'วิทยาลัยสัตวแพทยศาสตร์อัครราชกุมารี', icon: '🐾', bg: 'bg-amber-50', bar: '#F59E0B' },
+            { id: 'DEN', short: 'ทันตแพทย์ฯ', full: 'วิทยาลัยทันตแพทยศาสตร์นานาชาติ', icon: '🦷', bg: 'bg-sky-50', bar: '#0EA5E9' },
+            { id: 'WIC', short: 'International College', full: 'International College', icon: '🌍', bg: 'bg-blue-50', bar: '#60A5FA' },
+            { id: 'STF', short: 'บุคลากรฯ', full: 'บุคลากรมหาวิทยาลัย', icon: '🪪', bg: 'bg-slate-100', bar: '#64748B' }
         ];
 
         // ---------------------------------------------------------
