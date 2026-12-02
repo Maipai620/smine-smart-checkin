@@ -1095,32 +1095,85 @@
             return `${y}-${m}-${d}`;
         }
 
-        function getDailyTokenKey() {
-            return `smine_checkin_${getTodayDateString()}`;
+        const DEVICE_ID_KEY = 'smine_smart_device_id_v1';
+        const DAILY_LOCK_KEY = 'smine_smart_daily_lock_v1';
+
+        function getOrCreateDeviceId() {
+            try {
+                let devId = window.localStorage.getItem(DEVICE_ID_KEY);
+                if (!devId) {
+                    devId = `dev-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+                    window.localStorage.setItem(DEVICE_ID_KEY, devId);
+                }
+                return devId;
+            } catch (e) {
+                return 'dev-fallback';
+            }
         }
 
-        let sessionCheckedInSchool = null;
+        // โหมดการรอ:
+        // 'calendar_day' = รีเซ็ตเมื่อขึ้นวันใหม่ (เที่ยงคืน 00:00)
+        // '24_hours'    = ต้องรอครบ 24 ชั่วโมงเต็มนับจากเวลาที่ทำล่าสุด
+        const LOCK_MODE = 'calendar_day';
 
-        function checkHasCheckedInToday() {
-            if (sessionCheckedInSchool) return sessionCheckedInSchool;
+        let sessionCheckedInSchool = null;
+        let lastCheckedInTimestamp = null;
+
+        function readDeviceLock() {
             try {
-                return window.sessionStorage.getItem(getDailyTokenKey());
+                const raw = window.localStorage.getItem(DAILY_LOCK_KEY);
+                return raw ? JSON.parse(raw) : null;
             } catch (e) {
                 return null;
             }
         }
 
+        function checkHasCheckedInToday() {
+            const lock = readDeviceLock();
+            const now = Date.now();
+            const todayStr = getTodayDateString();
+
+            if (lock && lock.schoolId) {
+                if (LOCK_MODE === '24_hours') {
+                    const oneDayMs = 24 * 60 * 60 * 1000;
+                    if (lock.timestamp && (now - Number(lock.timestamp)) < oneDayMs) {
+                        lastCheckedInTimestamp = Number(lock.timestamp);
+                        return lock.schoolId;
+                    }
+                } else {
+                    if (lock.date === todayStr) {
+                        lastCheckedInTimestamp = Number(lock.timestamp || now);
+                        return lock.schoolId;
+                    }
+                }
+            }
+
+            if (sessionCheckedInSchool) return sessionCheckedInSchool;
+            return null;
+        }
+
         function markCheckedInToday(schoolId) {
+            const now = Date.now();
             sessionCheckedInSchool = schoolId;
+            lastCheckedInTimestamp = now;
+
+            const payload = {
+                deviceId: getOrCreateDeviceId(),
+                schoolId: schoolId,
+                date: getTodayDateString(),
+                timestamp: now
+            };
+
             try {
-                window.sessionStorage.setItem(getDailyTokenKey(), schoolId);
+                window.localStorage.setItem(DAILY_LOCK_KEY, JSON.stringify(payload));
             } catch (e) {}
         }
 
         window.resetDailyCheckInForDemo = function() {
             sessionCheckedInSchool = null;
+            lastCheckedInTimestamp = null;
             try {
-                window.sessionStorage.removeItem(getDailyTokenKey());
+                window.localStorage.removeItem(DAILY_LOCK_KEY);
             } catch (e) {}
             selectedYear = null;
             selectedSchool = null;
@@ -1128,7 +1181,7 @@
             selectedSatisfaction = null;
             renderCheckInSelectors();
             updateCheckInUIState();
-            showToast('🔄', 'รีเซ็ตสิทธิ์ทดสอบเรียบร้อย เช็คอินใหม่ได้เลย!');
+            showToast('🔄', 'รีเซ็ตสิทธิ์ทดสอบบนเครื่องนี้เรียบร้อยแล้ว');
         };
 
         // Initialize Firebase & Auth
