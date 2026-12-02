@@ -1767,16 +1767,34 @@
             const monthYearText = formatReportMonthYear(batchKey, items);
             const titleText = `รายงานการใช้ห้อง Smile & Smart Center ประจำเดือน ${monthYearText}`;
 
+            const schoolCounts = {};
+            const serviceCounts = {};
+            let satSum = 0;
+            let satCount = 0;
+
             const rowsHtml = items.map(r => {
                 const s = SCHOOLS.find(x => x.id === r.school);
                 const y = YEARS.find(x => x.id === r.year);
+
+                const schoolLabel = s ? `${s.full} (${r.school})` : (r.school || '-');
+                const schoolKey = r.school || 'ไม่ระบุ';
+                schoolCounts[schoolKey] = (schoolCounts[schoolKey] || 0) + 1;
+
                 const srvNames = Array.isArray(r.services)
                     ? r.services.map(id => {
                         const found = SERVICES.find(item => item.id === id);
-                        return found ? found.th : id;
+                        const srvTitle = found ? found.th : id;
+                        serviceCounts[srvTitle] = (serviceCounts[srvTitle] || 0) + 1;
+                        return srvTitle;
                     }).join(', ')
                     : '-';
-                const satObj = SATISFACTION_LEVELS.find(lv => lv.score === Number(r.satisfaction));
+
+                const satNum = Number(r.satisfaction);
+                if (!Number.isNaN(satNum) && satNum > 0) {
+                    satSum += satNum;
+                    satCount += 1;
+                }
+                const satObj = SATISFACTION_LEVELS.find(lv => lv.score === satNum);
                 const satLabel = satObj ? `${satObj.label} (${satObj.score}/5)` : (r.satisfaction ? `${r.satisfaction}/5` : '-');
 
                 return `
@@ -1784,12 +1802,38 @@
                         <td style="border:1px solid #CBD5E1; padding:8px 12px; text-align:center; white-space:nowrap;">${escapeHtmlCell(r.date)}</td>
                         <td style="border:1px solid #CBD5E1; padding:8px 12px; text-align:center; white-space:nowrap;">${escapeHtmlCell(y ? y.label : r.year)}</td>
                         <td style="border:1px solid #CBD5E1; padding:8px 12px; text-align:center; white-space:nowrap;">${escapeHtmlCell(r.school)}</td>
-                        <td style="border:1px solid #CBD5E1; padding:8px 12px; text-align:left; white-space:nowrap;">${escapeHtmlCell(s ? s.full : r.school)}</td>
+                        <td style="border:1px solid #CBD5E1; padding:8px 12px; text-align:left; white-space:nowrap;">${escapeHtmlCell(schoolLabel)}</td>
                         <td style="border:1px solid #CBD5E1; padding:8px 12px; text-align:left; white-space:nowrap;">${escapeHtmlCell(srvNames || '-')}</td>
                         <td style="border:1px solid #CBD5E1; padding:8px 12px; text-align:center; white-space:nowrap;">${escapeHtmlCell(satLabel)}</td>
                     </tr>
                 `;
             }).join('');
+
+            const schoolSummaryText = Object.entries(schoolCounts)
+                .sort((a, b) => b[1] - a[1])
+                .map(([code, cnt]) => {
+                    const sObj = SCHOOLS.find(x => x.id === code);
+                    const name = sObj ? sObj.short : code;
+                    return `${name}: ${cnt} คน`;
+                }).join(', ') || '-';
+
+            const serviceSummaryText = Object.entries(serviceCounts)
+                .sort((a, b) => b[1] - a[1])
+                .map(([srvName, cnt]) => `${srvName}: ${cnt} ครั้ง`)
+                .join(', ') || '-';
+
+            const avgSatText = satCount > 0
+                ? `เฉลี่ย ${(satSum / satCount).toFixed(2)}/5 (จาก ${satCount} คน)`
+                : '-';
+
+            const summaryRowHtml = `
+                <tr style="background-color:#FAF5FF; font-weight:bold;">
+                    <td colspan="3" style="border:1px solid #CBD5E1; padding:10px 12px; text-align:center; white-space:nowrap;">สรุปรวม (${items.length} คน)</td>
+                    <td style="border:1px solid #CBD5E1; padding:10px 12px; text-align:left; white-space:nowrap;">${escapeHtmlCell(schoolSummaryText)}</td>
+                    <td style="border:1px solid #CBD5E1; padding:10px 12px; text-align:left; white-space:nowrap;">${escapeHtmlCell(serviceSummaryText)}</td>
+                    <td style="border:1px solid #CBD5E1; padding:10px 12px; text-align:center; white-space:nowrap;">${escapeHtmlCell(avgSatText)}</td>
+                </tr>
+            `;
 
             const tableHtml = `
                 <html xmlns:o="urn:schemas-microsoft-com:office:office"
@@ -1816,6 +1860,7 @@
                             <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; font-weight:normal; white-space:nowrap;">ความพึงพอใจ</th>
                         </tr>
                         ${rowsHtml}
+                        ${summaryRowHtml}
                     </table>
                 </body>
                 </html>
