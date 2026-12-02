@@ -1721,7 +1721,15 @@
 
         window.exportBatchCSV = function(batchKey) {
             const items = allCheckins.filter(r => getBatchKey(r.date, batchTab) === batchKey);
-            let csv = "\uFEFFวันที่,ชั้นปี,รหัสสำนัก,ชื่อสำนักวิชา,บริการที่ใช้,ความพึงพอใจ\n";
+            const title = `รายงานสรุปการเข้าใช้บริการศูนย์ Smile & Smart Center (${batchKey})`;
+            const generatedAt = `วันที่ส่งออก: ${getTodayDateString()} | จำนวนรายการทั้งหมด: ${items.length} รายการ`;
+
+            let csv = "\uFEFF";
+            csv += `"${title.replace(/"/g, '""')}"\n`;
+            csv += `"${generatedAt.replace(/"/g, '""')}"\n`;
+            csv += `\n`;
+            csv += `วันที่,ชั้นปี,รหัสสำนัก,ชื่อสำนักวิชา,บริการที่ใช้,ความพึงพอใจ\n`;
+
             items.forEach(r => {
                 const s = SCHOOLS.find(x => x.id === r.school);
                 const y = YEARS.find(x => x.id === r.year);
@@ -1733,18 +1741,27 @@
                     : '';
                 const satObj = SATISFACTION_LEVELS.find(lv => lv.score === Number(r.satisfaction));
                 const satLabel = satObj ? `${satObj.label} (${satObj.score}/5)` : (r.satisfaction ? `${r.satisfaction}/5` : '-');
-                csv += `${r.date},${y ? y.label : r.year},${r.school},"${(s ? s.full : r.school).replace(/"/g, '""')}","${srvNames.replace(/"/g, '""')}","${satLabel.replace(/"/g, '""')}"\n`;
+
+                const safeDate = String(r.date || '').replace(/"/g, '""');
+                const safeYear = String(y ? y.label : r.year || '').replace(/"/g, '""');
+                const safeSchoolId = String(r.school || '').replace(/"/g, '""');
+                const safeSchoolFull = String(s ? s.full : r.school || '').replace(/"/g, '""');
+                const safeServices = String(srvNames).replace(/"/g, '""');
+                const safeSat = String(satLabel).replace(/"/g, '""');
+
+                csv += `"${safeDate}","${safeYear}","${safeSchoolId}","${safeSchoolFull}","${safeServices}","${safeSat}"\n`;
             });
+
+            const safeFileName = String(batchKey).replace(/[\\/:*?"<>|]/g, '_');
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `SMINE_SMART_${batchKey}.csv`;
+            a.download = `SMINE_SMART_${safeFileName}.csv`;
             a.click();
             URL.revokeObjectURL(url);
             showToast('📥', 'ดาวน์โหลดไฟล์ CSV เรียบร้อยแล้ว');
         };
-
         // ---------------------------------------------------------
         // 6. VIEW SWITCHING, ADMIN GATE & TOAST
         // ---------------------------------------------------------
