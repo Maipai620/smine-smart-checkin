@@ -1721,13 +1721,14 @@
 
         function formatThaiMonthLabel(batchKey) {
             const match = String(batchKey || '').match(/^(\d{4})-(\d{2})$/);
+            const thaiMonths = [
+                'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+                'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+            ];
+
             if (match) {
                 const yearNum = Number(match[1]);
                 const monthIdx = Number(match[2]) - 1;
-                const thaiMonths = [
-                    'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
-                    'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
-                ];
                 const monthName = thaiMonths[monthIdx] || match[2];
                 return `${monthName} ${yearNum}`;
             }
@@ -1736,12 +1737,8 @@
             if (weekMatch) {
                 const monthIdx = Number(weekMatch[2]) - 1;
                 const yearNum = Number(weekMatch[3]);
-                const thaiMonths = [
-                    'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
-                    'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
-                ];
                 const monthName = thaiMonths[monthIdx] || weekMatch[2];
-                return `${monthName} ${yearNum} (${batchKey})`;
+                return `${monthName} ${yearNum}`;
             }
 
             return String(batchKey || '');
@@ -1750,12 +1747,21 @@
         window.exportBatchCSV = function(batchKey) {
             const items = allCheckins.filter(r => getBatchKey(r.date, batchTab) === batchKey);
             const monthLabel = formatThaiMonthLabel(batchKey);
-            const headerBanner = `รายงานรายเดือน ${monthLabel}`;
-            const safeBanner = `"${headerBanner.replace(/"/g, '""')}"`;
+            const topCols = [
+                'รายงานรายเดือน',
+                monthLabel,
+                'Smile & Smart Center',
+                'รายงานรายเดือน',
+                monthLabel,
+                'Smile & Smart Center'
+            ];
+
+            const escapeCSV = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
 
             let csv = "\uFEFF";
-            // จัดวางข้อความให้อยู่กึ่งกลาง 6 คอลัมน์ (คอลัมน์ที่ 1-2 ว่าง, คอลัมน์ที่ 3 เป็นหัวข้อ, คอลัมน์ที่ 4-6 ว่าง)
-            csv += `"", "", ${safeBanner}, "", "", ""\n`;
+            // แถวบนสุดครบทั้ง 6 คอลัมน์
+            csv += topCols.map(escapeCSV).join(',') + "\n";
+            // หัวตาราง 6 คอลัมน์ถัดลงมา
             csv += `วันที่,ชั้นปี,รหัสสำนัก,ชื่อสำนักวิชา,บริการที่ใช้,ความพึงพอใจ\n`;
 
             items.forEach(r => {
@@ -1770,14 +1776,14 @@
                 const satObj = SATISFACTION_LEVELS.find(lv => lv.score === Number(r.satisfaction));
                 const satLabel = satObj ? `${satObj.label} (${satObj.score}/5)` : (r.satisfaction ? `${r.satisfaction}/5` : '-');
 
-                const safeDate = String(r.date || '').replace(/"/g, '""');
-                const safeYear = String(y ? y.label : r.year || '').replace(/"/g, '""');
-                const safeSchoolId = String(r.school || '').replace(/"/g, '""');
-                const safeSchoolFull = String(s ? s.full : r.school || '').replace(/"/g, '""');
-                const safeServices = String(srvNames).replace(/"/g, '""');
-                const safeSat = String(satLabel).replace(/"/g, '""');
-
-                csv += `"${safeDate}","${safeYear}","${safeSchoolId}","${safeSchoolFull}","${safeServices}","${safeSat}"\n`;
+                csv += [
+                    escapeCSV(r.date),
+                    escapeCSV(y ? y.label : r.year),
+                    escapeCSV(r.school),
+                    escapeCSV(s ? s.full : r.school),
+                    escapeCSV(srvNames),
+                    escapeCSV(satLabel)
+                ].join(',') + "\n";
             });
 
             const safeFileName = String(batchKey).replace(/[\\/:*?"<>|]/g, '_');
