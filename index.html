@@ -1719,15 +1719,43 @@
             }).join('');
         }
 
+        function formatThaiMonthLabel(batchKey) {
+            const match = String(batchKey || '').match(/^(\d{4})-(\d{2})$/);
+            if (match) {
+                const yearNum = Number(match[1]);
+                const monthIdx = Number(match[2]) - 1;
+                const thaiMonths = [
+                    'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+                    'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+                ];
+                const monthName = thaiMonths[monthIdx] || match[2];
+                return `${monthName} ${yearNum}`;
+            }
+
+            const weekMatch = String(batchKey || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
+            if (weekMatch) {
+                const monthIdx = Number(weekMatch[2]) - 1;
+                const yearNum = Number(weekMatch[3]);
+                const thaiMonths = [
+                    'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+                    'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+                ];
+                const monthName = thaiMonths[monthIdx] || weekMatch[2];
+                return `${monthName} ${yearNum} (${batchKey})`;
+            }
+
+            return String(batchKey || '');
+        }
+
         window.exportBatchCSV = function(batchKey) {
             const items = allCheckins.filter(r => getBatchKey(r.date, batchTab) === batchKey);
-            const periodLabel = batchTab === 'monthly'
-                ? `เดือน ${batchKey}`
-                : `ช่วง (${batchKey})`;
-            const bannerTitle = `แบบสำรวจของ${periodLabel} ของศูนย์ Smile & Smart Center`;
+            const monthLabel = formatThaiMonthLabel(batchKey);
+            const headerBanner = `รายงานรายเดือน ${monthLabel}`;
+            const safeBanner = `"${headerBanner.replace(/"/g, '""')}"`;
 
             let csv = "\uFEFF";
-            csv += `"${bannerTitle.replace(/"/g, '""')}","","","","",""\n`;
+            // จัดวางข้อความให้อยู่กึ่งกลาง 6 คอลัมน์ (คอลัมน์ที่ 1-2 ว่าง, คอลัมน์ที่ 3 เป็นหัวข้อ, คอลัมน์ที่ 4-6 ว่าง)
+            csv += `"", "", ${safeBanner}, "", "", ""\n`;
             csv += `วันที่,ชั้นปี,รหัสสำนัก,ชื่อสำนักวิชา,บริการที่ใช้,ความพึงพอใจ\n`;
 
             items.forEach(r => {
