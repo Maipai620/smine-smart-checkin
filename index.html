@@ -1719,7 +1719,7 @@
             }).join('');
         }
 
-        function formatThaiMonthLabel(batchKey) {
+        function formatReportMonthYear(batchKey, items = []) {
             const thaiMonths = [
                 'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
                 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
@@ -1730,7 +1730,7 @@
                 const yearNum = Number(monthMatch[1]);
                 const monthIdx = Number(monthMatch[2]) - 1;
                 const monthName = thaiMonths[monthIdx] || monthMatch[2];
-                return `${monthName} ${yearNum}`;
+                return `${monthName} ปี ${yearNum}`;
             }
 
             const weekMatch = String(batchKey || '').match(/(\d{2})\/(\d{2})\/(\d{4})/);
@@ -1738,10 +1738,20 @@
                 const monthIdx = Number(weekMatch[2]) - 1;
                 const yearNum = Number(weekMatch[3]);
                 const monthName = thaiMonths[monthIdx] || weekMatch[2];
-                return `${monthName} ${yearNum} (${batchKey})`;
+                return `${monthName} ปี ${yearNum}`;
             }
 
-            return String(batchKey || '');
+            const firstDate = items[0]?.date;
+            if (firstDate) {
+                const parts = String(firstDate).split('-').map(Number);
+                if (parts.length === 3 && parts[0] && parts[1]) {
+                    const monthName = thaiMonths[parts[1] - 1] || String(parts[1]).padStart(2, '0');
+                    return `${monthName} ปี ${parts[0]}`;
+                }
+            }
+
+            const now = new Date();
+            return `${thaiMonths[now.getMonth()]} ปี ${now.getFullYear()}`;
         }
 
         function escapeHtmlCell(val) {
@@ -1754,7 +1764,8 @@
 
         window.exportBatchCSV = function(batchKey) {
             const items = allCheckins.filter(r => getBatchKey(r.date, batchTab) === batchKey);
-            const titleText = `รายงานรายเดือน ${formatThaiMonthLabel(batchKey)}`;
+            const monthYearText = formatReportMonthYear(batchKey, items);
+            const titleText = `รายงานการใช้ห้อง Smile & Smart Center ประจำเดือน ${monthYearText}`;
 
             const rowsHtml = items.map(r => {
                 const s = SCHOOLS.find(x => x.id === r.school);
@@ -1794,15 +1805,15 @@
                 <body>
                     <table>
                         <tr>
-                            <td colspan="6" style="border:1px solid #7E22CE; background-color:#F3E8FF; color:#4C1D95; font-size:15px; font-weight:bold; text-align:center; padding:10px 16px; white-space:nowrap;">${escapeHtmlCell(titleText)}</td>
+                            <td colspan="6" style="border:1px solid #CBD5E1; font-size:15px; font-weight:bold; text-align:center; padding:10px 16px; white-space:nowrap;">${escapeHtmlCell(titleText)}</td>
                         </tr>
-                        <tr style="background-color:#EDE9FE; color:#3B0764; font-weight:bold;">
-                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; white-space:nowrap;">วันที่</th>
-                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; white-space:nowrap;">ชั้นปี</th>
-                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; white-space:nowrap;">รหัสสำนัก</th>
-                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; white-space:nowrap;">ชื่อสำนักวิชา</th>
-                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; white-space:nowrap;">บริการที่ใช้</th>
-                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; white-space:nowrap;">ความพึงพอใจ</th>
+                        <tr>
+                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; font-weight:normal; white-space:nowrap;">วันที่</th>
+                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; font-weight:normal; white-space:nowrap;">ชั้นปี</th>
+                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; font-weight:normal; white-space:nowrap;">รหัสสำนัก</th>
+                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; font-weight:normal; white-space:nowrap;">ชื่อสำนักวิชา</th>
+                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; font-weight:normal; white-space:nowrap;">บริการที่ใช้</th>
+                            <th style="border:1px solid #CBD5E1; padding:8px 14px; text-align:center; font-weight:normal; white-space:nowrap;">ความพึงพอใจ</th>
                         </tr>
                         ${rowsHtml}
                     </table>
