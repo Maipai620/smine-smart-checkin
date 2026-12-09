@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SMINE & SMART Check-in 🌿</title>
+    <title>Smile & Smart Center Check-in ✨</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Prompt & Mali -->
@@ -20,13 +20,13 @@
     <style>
         body {
             font-family: 'Prompt', sans-serif;
-            /* โทนสีร่มเย็น สบายใจ สดใส (Mint, Sky, Soft Sunbeam) */
-            background-color: #F2FBF7;
+            /* โทนสีร่มเย็น สบายใจ สดใส ผสานความสดใสของ Smile & Smart */
+            background-color: #F3FBF7;
             background-image: 
                 radial-gradient(at 0% 0%, rgba(167, 243, 208, 0.55) 0px, transparent 52%),
                 radial-gradient(at 100% 0%, rgba(186, 230, 253, 0.65) 0px, transparent 52%),
-                radial-gradient(at 100% 100%, rgba(254, 240, 138, 0.45) 0px, transparent 50%),
-                radial-gradient(at 0% 100%, rgba(153, 246, 228, 0.5) 0px, transparent 50%);
+                radial-gradient(at 100% 100%, rgba(254, 240, 138, 0.5) 0px, transparent 52%),
+                radial-gradient(at 0% 100%, rgba(153, 246, 228, 0.45) 0px, transparent 50%);
             background-attachment: fixed;
             color: #1E293B;
             overflow-x: hidden;
@@ -38,7 +38,7 @@
 
         /* การ์ดสไตล์โปร่งสบาย นุ่มนวล */
         .cute-card {
-            background: rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(14px);
             border: 2px solid rgba(255, 255, 255, 0.95);
             box-shadow: 0 10px 28px -6px rgba(13, 148, 136, 0.08), 0 4px 12px -2px rgba(14, 165, 233, 0.04);
@@ -82,18 +82,10 @@
         /* อนิเมชันลอยเบาๆ เหมือนใบไม้ต้องลม */
         @keyframes gentleBreeze {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-5px) rotate(4deg); }
+            50% { transform: translateY(-4px) rotate(2deg); }
         }
         .animate-breeze {
             animation: gentleBreeze 4s ease-in-out infinite;
-        }
-
-        @keyframes sunPulse {
-            0%, 100% { transform: scale(1); opacity: 0.85; }
-            50% { transform: scale(1.08); opacity: 1; }
-        }
-        .animate-sun {
-            animation: sunPulse 3.5s ease-in-out infinite;
         }
 
         /* Custom Scrollbar */
@@ -116,41 +108,37 @@
 <body class="min-h-screen flex flex-col justify-between pb-12 relative">
 
     <!-- ของตกแต่งพื้นหลังเบาๆ ให้ความรู้สึกสดชื่น สบายใจ -->
-    <div class="fixed top-20 left-4 text-3xl opacity-25 animate-breeze pointer-events-none select-none">🍃</div>
+    <div class="fixed top-24 left-4 text-3xl opacity-25 animate-breeze pointer-events-none select-none">🍃</div>
     <div class="fixed top-36 right-6 text-3xl opacity-25 animate-breeze pointer-events-none select-none" style="animation-delay: 1.2s;">☁️</div>
     <div class="fixed bottom-24 left-6 text-3xl opacity-25 animate-breeze pointer-events-none select-none" style="animation-delay: 2.1s;">🌼</div>
     <div class="fixed bottom-16 right-6 text-3xl opacity-25 animate-breeze pointer-events-none select-none" style="animation-delay: 0.7s;">🌿</div>
 
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-40 px-4 pt-3 pb-2">
-        <div class="max-w-4xl mx-auto cute-card rounded-3xl px-4 py-3 flex items-center justify-between">
+        <div class="max-w-4xl mx-auto cute-card rounded-3xl px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2">
             <!-- Brand / Logo -->
-            <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('checkin')">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-400 via-teal-400 to-sky-400 flex items-center justify-center text-white text-2xl shadow-md animate-breeze">
-                    🌿
-                </div>
-                <div>
-                    <h1 class="font-cute font-bold text-lg sm:text-xl bg-gradient-to-r from-teal-600 via-emerald-600 to-sky-600 bg-clip-text text-transparent leading-tight">
-                        SMINE & SMART
-                    </h1>
-                    <p class="text-[11px] text-slate-500 font-medium flex items-center gap-1.5">
+            <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer min-w-0" onclick="switchView('checkin')">
+                <img src="image_7d3826.png" alt="Smile & Smart Center Logo" class="h-10 sm:h-12 w-auto object-contain rounded-xl shrink-0">
+                <div class="hidden md:block">
+                    <p class="text-xs font-semibold text-teal-700 leading-tight">เช็คอินเติมความสุข</p>
+                    <p class="text-[11px] text-slate-400 flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
-                        เช็คอินเติมความสุข & เก็บแต้มสำนัก
+                        พื้นที่แห่งรอยยิ้มและพลังบวก
                     </p>
                 </div>
             </div>
 
             <!-- Navigation Pills & Admin Key -->
-            <div class="flex items-center gap-1.5 sm:gap-2">
-                <button id="nav-checkin" onclick="switchView('checkin')" class="px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-gradient-to-r from-teal-500 to-emerald-500 text-white shadow-sm">
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button id="nav-checkin" onclick="switchView('checkin')" class="px-3 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-gradient-to-r from-teal-500 to-emerald-500 text-white shadow-sm">
                     <span class="text-base">🌱</span>
                     <span>เช็คอิน</span>
                 </button>
-                <button id="nav-leaderboard" onclick="switchView('leaderboard')" class="px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-teal-50 text-teal-700 hover:bg-teal-100">
+                <button id="nav-leaderboard" onclick="switchView('leaderboard')" class="px-3 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-teal-50 text-teal-700 hover:bg-teal-100">
                     <span class="text-base">🏆</span>
                     <span>อันดับแต้ม</span>
                 </button>
-                <button id="nav-admin" onclick="openAdminGate()" title="ผู้ดูแลระบบ" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-sky-50 hover:bg-amber-100 text-slate-500 hover:text-amber-600 flex items-center justify-center transition-all ml-1 border border-sky-100">
+                <button id="nav-admin" onclick="openAdminGate()" title="ผู้ดูแลระบบ" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-sky-50 hover:bg-amber-100 text-slate-500 hover:text-amber-600 flex items-center justify-center transition-all ml-0.5 border border-sky-100">
                     <i data-lucide="key-round" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 </button>
             </div>
@@ -165,16 +153,15 @@
         <!-- ========================================================= -->
         <section id="view-checkin" class="space-y-5 transition-all duration-300">
             
-            <!-- Peaceful & Joyful Welcome Banner -->
-            <div class="cute-card rounded-3xl p-5 bg-gradient-to-r from-teal-500 via-emerald-500 to-sky-500 text-white border-none relative overflow-hidden shadow-lg">
-                <!-- Decorative light circles -->
+            <!-- Peaceful & Joyful Welcome Banner with Center Logo -->
+            <div class="cute-card rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-teal-500 via-emerald-500 to-sky-500 text-white border-none relative overflow-hidden shadow-lg">
                 <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/15 blur-md pointer-events-none"></div>
                 <div class="absolute right-12 -bottom-8 w-24 h-24 rounded-full bg-amber-200/20 blur-md pointer-events-none"></div>
 
-                <div class="flex items-center justify-between gap-4 relative z-10">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-white/25 backdrop-blur-sm flex items-center justify-center text-3xl shrink-0 shadow-inner animate-sun">
-                            ☀️
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 relative z-10 text-center sm:text-left">
+                    <div class="flex flex-col sm:flex-row items-center gap-3.5">
+                        <div class="bg-white/95 p-2 rounded-2xl shadow-md shrink-0 animate-breeze">
+                            <img src="image_7d3826.png" alt="Smile & Smart Center" class="h-12 sm:h-14 w-auto object-contain">
                         </div>
                         <div>
                             <h2 class="font-cute font-bold text-lg sm:text-xl leading-snug">
@@ -300,7 +287,7 @@
                     </div>
                     <div>
                         <h2 class="font-cute font-bold text-lg">Dashboard ผู้ดูแลระบบ</h2>
-                        <p class="text-xs text-teal-200">สรุปสถิติการเข้าใช้งานห้อง SMINE & SMART</p>
+                        <p class="text-xs text-teal-200">สรุปสถิติการเข้าใช้งาน Smile & Smart Center</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -382,8 +369,9 @@
     </main>
 
     <!-- Footer -->
-    <footer class="text-center text-xs text-slate-400 mt-8 px-4">
-        <p>🌿 SMINE & SMART Center • พื้นที่แห่งการเรียนรู้และรอยยิ้ม ✨</p>
+    <footer class="text-center text-xs text-slate-400 mt-8 px-4 flex flex-col items-center gap-2">
+        <img src="image_7d3826.png" alt="Smile & Smart Center" class="h-8 w-auto object-contain opacity-80">
+        <p>🌿 Smile & Smart Center • พื้นที่แห่งการเรียนรู้และรอยยิ้ม ✨</p>
     </footer>
 
     <!-- Admin Password Modal -->
@@ -453,9 +441,9 @@
         let schoolChartInstance = null;
         let yearChartInstance = null;
 
-        const STORAGE_LOGS_KEY = 'smine_smart_checkin_logs_v2';
-        const STORAGE_DEVICE_DATE_KEY = 'smine_smart_device_checked_date_v2';
-        const STORAGE_DEVICE_SCHOOL_KEY = 'smine_smart_device_checked_school_v2';
+        const STORAGE_LOGS_KEY = 'smile_smart_checkin_logs_v3';
+        const STORAGE_DEVICE_DATE_KEY = 'smile_smart_device_checked_date_v3';
+        const STORAGE_DEVICE_SCHOOL_KEY = 'smile_smart_device_checked_school_v3';
 
         // Helper: Get Today's Date String (YYYY-MM-DD)
         function getTodayStr() {
@@ -564,7 +552,7 @@
                 particleCount: 85,
                 spread: 70,
                 origin: { y: 0.6 },
-                colors: ['#10B981', '#0EA5E9', '#FBBF24', '#34D399', '#38BDF8']
+                colors: ['#10B981', '#0EA5E9', '#FACC15', '#34D399', '#38BDF8']
             });
 
             checkDeviceLock();
@@ -593,16 +581,15 @@
             });
             document.getElementById(`view-${viewName}`).classList.remove('hidden');
 
-            // Update Nav Pills
             const navCheckin = document.getElementById('nav-checkin');
             const navLeader = document.getElementById('nav-leaderboard');
 
             if (viewName === 'checkin') {
-                navCheckin.className = "px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-gradient-to-r from-teal-500 to-emerald-500 text-white shadow-sm";
-                navLeader.className = "px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-teal-50 text-teal-700 hover:bg-teal-100";
+                navCheckin.className = "px-3 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-gradient-to-r from-teal-500 to-emerald-500 text-white shadow-sm";
+                navLeader.className = "px-3 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-teal-50 text-teal-700 hover:bg-teal-100";
             } else if (viewName === 'leaderboard') {
-                navLeader.className = "px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-gradient-to-r from-teal-500 to-emerald-500 text-white shadow-sm";
-                navCheckin.className = "px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-teal-50 text-teal-700 hover:bg-teal-100";
+                navLeader.className = "px-3 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-gradient-to-r from-teal-500 to-emerald-500 text-white shadow-sm";
+                navCheckin.className = "px-3 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-teal-50 text-teal-700 hover:bg-teal-100";
                 renderLeaderboard();
             } else if (viewName === 'admin') {
                 renderAdminDashboard();
@@ -684,7 +671,6 @@
             document.getElementById('admin-kpi-total').textContent = logs.length;
             document.getElementById('admin-kpi-today').textContent = todayLogs.length;
 
-            // Group by School & Year
             const schoolCounts = {};
             SCHOOLS.forEach(s => schoolCounts[s.id] = 0);
             const yearCounts = {};
@@ -701,7 +687,6 @@
             document.getElementById('admin-kpi-top-school').textContent = (topSchoolEntry && topSchoolEntry[1] > 0) ? topSchoolEntry[0] : '-';
             document.getElementById('admin-kpi-top-year').textContent = (topYearEntry && topYearEntry[1] > 0) ? topYearEntry[0] : '-';
 
-            // Render School Chart
             const ctxSchool = document.getElementById('schoolChart').getContext('2d');
             if (schoolChartInstance) schoolChartInstance.destroy();
             schoolChartInstance = new Chart(ctxSchool, {
@@ -723,7 +708,6 @@
                 }
             });
 
-            // Render Year Chart
             const ctxYear = document.getElementById('yearChart').getContext('2d');
             if (yearChartInstance) yearChartInstance.destroy();
             yearChartInstance = new Chart(ctxYear, {
@@ -732,7 +716,7 @@
                     labels: YEARS.map(y => y.label),
                     datasets: [{
                         data: YEARS.map(y => yearCounts[y.id]),
-                        backgroundColor: ['#10B981', '#0EA5E9', '#FBBF24', '#6366F1']
+                        backgroundColor: ['#10B981', '#0EA5E9', '#FACC15', '#6366F1']
                     }]
                 },
                 options: {
@@ -741,7 +725,6 @@
                 }
             });
 
-            // Render Recent Logs
             const tbody = document.getElementById('admin-logs-body');
             if (logs.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="3" class="py-6 text-center text-slate-400">ยังไม่มีข้อมูลการเช็คอิน</td></tr>`;
