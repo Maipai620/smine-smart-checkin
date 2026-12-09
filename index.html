@@ -20,7 +20,6 @@
     <style>
         body {
             font-family: 'Prompt', sans-serif;
-            /* โทนสีร่มเย็น สบายใจ สดใส ผสานความสดใสของ Smile & Smart */
             background-color: #F3FBF7;
             background-image: 
                 radial-gradient(at 0% 0%, rgba(167, 243, 208, 0.55) 0px, transparent 52%),
@@ -36,7 +35,6 @@
             font-family: 'Mali', cursive, sans-serif;
         }
 
-        /* การ์ดสไตล์โปร่งสบาย นุ่มนวล */
         .cute-card {
             background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(14px);
@@ -79,7 +77,6 @@
             transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
-        /* อนิเมชันลอยเบาๆ เหมือนใบไม้ต้องลม */
         @keyframes gentleBreeze {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-4px) rotate(2deg); }
@@ -88,7 +85,6 @@
             animation: gentleBreeze 4s ease-in-out infinite;
         }
 
-        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
@@ -107,7 +103,7 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between pb-12 relative">
 
-    <!-- ของตกแต่งพื้นหลังเบาๆ ให้ความรู้สึกสดชื่น สบายใจ -->
+    <!-- ของตกแต่งพื้นหลังเบาๆ -->
     <div class="fixed top-24 left-4 text-3xl opacity-25 animate-breeze pointer-events-none select-none">🍃</div>
     <div class="fixed top-36 right-6 text-3xl opacity-25 animate-breeze pointer-events-none select-none" style="animation-delay: 1.2s;">☁️</div>
     <div class="fixed bottom-24 left-6 text-3xl opacity-25 animate-breeze pointer-events-none select-none" style="animation-delay: 2.1s;">🌼</div>
@@ -116,7 +112,6 @@
     <!-- Top Navigation Bar -->
     <header class="sticky top-0 z-40 px-4 pt-3 pb-2">
         <div class="max-w-4xl mx-auto cute-card rounded-3xl px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-            <!-- Brand / Logo -->
             <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer min-w-0" onclick="switchView('checkin')">
                 <img src="image_7d3826.png" alt="Smile & Smart Center Logo" class="h-10 sm:h-12 w-auto object-contain rounded-xl shrink-0">
                 <div class="hidden md:block">
@@ -128,7 +123,6 @@
                 </div>
             </div>
 
-            <!-- Navigation Pills & Admin Key -->
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button id="nav-checkin" onclick="switchView('checkin')" class="px-3 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all bg-gradient-to-r from-teal-500 to-emerald-500 text-white shadow-sm">
                     <span class="text-base">🌱</span>
@@ -148,12 +142,8 @@
     <!-- Main Content Container -->
     <main class="flex-grow px-4 pt-3 max-w-4xl mx-auto w-full z-10">
 
-        <!-- ========================================================= -->
-        <!-- VIEW 1: STUDENT CHECK-IN (หน้าเช็คอินสำหรับนักศึกษา)          -->
-        <!-- ========================================================= -->
+        <!-- VIEW 1: STUDENT CHECK-IN -->
         <section id="view-checkin" class="space-y-5 transition-all duration-300">
-            
-            <!-- Peaceful & Joyful Welcome Banner with Center Logo -->
             <div class="cute-card rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-teal-500 via-emerald-500 to-sky-500 text-white border-none relative overflow-hidden shadow-lg">
                 <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/15 blur-md pointer-events-none"></div>
                 <div class="absolute right-12 -bottom-8 w-24 h-24 rounded-full bg-amber-200/20 blur-md pointer-events-none"></div>
@@ -198,8 +188,6 @@
 
             <!-- Check-in Form Container -->
             <div id="checkin-form-container" class="space-y-5">
-                
-                <!-- Step 1: Select Year (เลือกชั้นปี) -->
                 <div class="cute-card rounded-3xl p-5">
                     <div class="flex items-center justify-between mb-3.5">
                         <div class="flex items-center gap-2.5">
@@ -208,13 +196,9 @@
                         </div>
                         <span class="text-xs text-teal-600 bg-teal-50 px-2.5 py-1 rounded-full font-medium">เลือก 1 ข้อ</span>
                     </div>
-
-                    <div id="year-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                        <!-- Rendered by JS -->
-                    </div>
+                    <div id="year-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
                 </div>
 
-                <!-- Step 2: Select School (เลือกสำนักวิชา) -->
                 <div class="cute-card rounded-3xl p-5">
                     <div class="flex items-center justify-between mb-3.5">
                         <div class="flex items-center gap-2.5">
@@ -223,13 +207,9 @@
                         </div>
                         <span class="text-xs text-sky-600 bg-sky-50 px-2.5 py-1 rounded-full font-medium">รวมพลังสำนัก ✨</span>
                     </div>
-
-                    <div id="school-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                        <!-- Rendered by JS -->
-                    </div>
+                    <div id="school-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
                 </div>
 
-                <!-- Submit Button -->
                 <div class="pt-1 pb-4">
                     <button id="btn-submit-checkin" onclick="submitCheckin()" class="w-full py-4 rounded-3xl bg-gradient-to-r from-teal-500 via-emerald-500 to-sky-500 hover:from-teal-600 hover:via-emerald-600 hover:to-sky-600 text-white font-cute font-bold text-lg sm:text-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2.5">
                         <span class="text-2xl">✨</span>
@@ -239,16 +219,11 @@
                         ⚠️ กรุณาเลือกชั้นปีและสำนักวิชาให้ครบก่อนน้าา~
                     </p>
                 </div>
-
             </div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- VIEW 2: LEADERBOARD (หน้าอันดับแต้มสำนักวิชา)                 -->
-        <!-- ========================================================= -->
+        <!-- VIEW 2: LEADERBOARD -->
         <section id="view-leaderboard" class="hidden space-y-5 transition-all duration-300">
-            
-            <!-- Header Card -->
             <div class="cute-card rounded-3xl p-5 bg-gradient-to-r from-sky-500 via-teal-500 to-emerald-500 text-white border-none flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="flex items-center gap-3.5">
                     <div class="w-13 h-13 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl shrink-0">
@@ -256,7 +231,7 @@
                     </div>
                     <div>
                         <h2 class="font-cute font-bold text-xl">อันดับแต้มความสุขรายสำนัก</h2>
-                        <p class="text-xs text-teal-50">อัปเดตคะแนนเรียลไทม์ มาร่วมเช็คอินให้สำนักของคุณกันเถอะ!</p>
+                        <p class="text-xs text-teal-50">อัปเดตคะแนนเรียลไทม์จากฐานข้อมูล มาร่วมเช็คอินกันเถอะ!</p>
                     </div>
                 </div>
                 <div class="bg-white/20 backdrop-blur-md px-4 py-2 rounded-2xl text-center shrink-0">
@@ -265,21 +240,13 @@
                 </div>
             </div>
 
-            <!-- Leaderboard List -->
             <div class="cute-card rounded-3xl p-5">
-                <div id="leaderboard-list" class="space-y-3">
-                    <!-- Rendered by JS -->
-                </div>
+                <div id="leaderboard-list" class="space-y-3"></div>
             </div>
-
         </section>
 
-        <!-- ========================================================= -->
-        <!-- VIEW 3: ADMIN DASHBOARD (หน้าผู้ดูแลระบบ & สถิติ)             -->
-        <!-- ========================================================= -->
+        <!-- VIEW 3: ADMIN DASHBOARD -->
         <section id="view-admin" class="hidden space-y-5 transition-all duration-300">
-            
-            <!-- Admin Header -->
             <div class="cute-card rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-slate-800 to-teal-900 text-white border-none">
                 <div class="flex items-center gap-3">
                     <div class="w-11 h-11 rounded-2xl bg-teal-500/30 flex items-center justify-center text-2xl">
@@ -300,7 +267,6 @@
                 </div>
             </div>
 
-            <!-- Summary KPIs -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div class="cute-card rounded-2xl p-4 text-center">
                     <p class="text-xs text-slate-500 mb-1">ยอดเช็คอินสะสม</p>
@@ -320,7 +286,6 @@
                 </div>
             </div>
 
-            <!-- Charts Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="cute-card rounded-3xl p-5">
                     <h3 class="font-cute font-bold text-base text-slate-700 mb-3 flex items-center gap-2">
@@ -340,7 +305,6 @@
                 </div>
             </div>
 
-            <!-- Recent Logs & Danger Zone -->
             <div class="cute-card rounded-3xl p-5 space-y-4">
                 <div class="flex items-center justify-between">
                     <h3 class="font-cute font-bold text-base text-slate-700">📝 ประวัติการเช็คอินล่าสุด</h3>
@@ -357,13 +321,10 @@
                                 <th class="py-2.5 px-3">สำนักวิชา</th>
                             </tr>
                         </thead>
-                        <tbody id="admin-logs-body" class="divide-y divide-slate-100">
-                            <!-- Rendered by JS -->
-                        </tbody>
+                        <tbody id="admin-logs-body" class="divide-y divide-slate-100"></tbody>
                     </table>
                 </div>
             </div>
-
         </section>
 
     </main>
@@ -405,11 +366,66 @@
         </div>
     </div>
 
+    <!-- Firebase Firestore Module -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            getDocs,
+            query,
+            orderBy,
+            onSnapshot,
+            serverTimestamp,
+            deleteDoc
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // TODO: แทนที่ค่าเหล่านี้ด้วย firebaseConfig จริงจาก Firebase Console > Project settings
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const CHECKINS_COLLECTION = "checkins";
+
+        window.saveCheckinToFirebase = async function (payload) {
+            const docRef = await addDoc(collection(db, CHECKINS_COLLECTION), {
+                ...payload,
+                createdAt: serverTimestamp()
+            });
+            return docRef.id;
+        };
+
+        window.clearAllCheckinsInFirebase = async function () {
+            const snapshot = await getDocs(collection(db, CHECKINS_COLLECTION));
+            const deletions = snapshot.docs.map(d => deleteDoc(d.ref));
+            await Promise.all(deletions);
+        };
+
+        // ฟังการเปลี่ยนแปลงข้อมูลแบบเรียลไทม์เพื่ออัปเดตหน้าอันดับแต้มและแอดมินทันที
+        onSnapshot(
+            query(collection(db, CHECKINS_COLLECTION), orderBy("createdAt", "desc")),
+            (snapshot) => {
+                const logs = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                window.setLiveLogs(logs);
+            },
+            (err) => {
+                console.error("อ่านข้อมูลจาก Firestore ไม่สำเร็จ:", err);
+            }
+        );
+    </script>
+
+    <!-- App Logic -->
     <script>
-        // Initialize Lucide Icons
         lucide.createIcons();
 
-        // Data Definitions
         const YEARS = [
             { id: 'ปี 1', label: 'ชั้นปีที่ 1', icon: '🌱' },
             { id: 'ปี 2', label: 'ชั้นปีที่ 2', icon: '🌿' },
@@ -435,36 +451,29 @@
             { id: 'วิทยาลัยนานาชาติ', name: 'วิทยาลัยนานาชาติ', icon: '🌍' }
         ];
 
-        // State
         let selectedYear = null;
         let selectedSchool = null;
+        let liveLogs = [];
+        let isSubmitting = false;
         let schoolChartInstance = null;
         let yearChartInstance = null;
 
-        const STORAGE_LOGS_KEY = 'smile_smart_checkin_logs_v3';
         const STORAGE_DEVICE_DATE_KEY = 'smile_smart_device_checked_date_v3';
         const STORAGE_DEVICE_SCHOOL_KEY = 'smile_smart_device_checked_school_v3';
 
-        // Helper: Get Today's Date String (YYYY-MM-DD)
         function getTodayStr() {
             const now = new Date();
             return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
         }
 
-        // Load Logs
-        function getLogs() {
-            try {
-                return JSON.parse(localStorage.getItem(STORAGE_LOGS_KEY)) || [];
-            } catch {
-                return [];
+        window.setLiveLogs = function (logs) {
+            liveLogs = logs;
+            renderLeaderboard();
+            if (!document.getElementById('view-admin').classList.contains('hidden')) {
+                renderAdminDashboard();
             }
-        }
+        };
 
-        function saveLogs(logs) {
-            localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(logs));
-        }
-
-        // Render Selection Grids
         function renderFormOptions() {
             const yearGrid = document.getElementById('year-grid');
             yearGrid.innerHTML = YEARS.map(y => `
@@ -505,7 +514,6 @@
             document.getElementById('form-error-msg').classList.add('hidden');
         }
 
-        // Check Device Status
         function checkDeviceLock() {
             const checkedDate = localStorage.getItem(STORAGE_DEVICE_DATE_KEY);
             const checkedSchool = localStorage.getItem(STORAGE_DEVICE_SCHOOL_KEY);
@@ -521,8 +529,9 @@
             }
         }
 
-        // Submit Check-in
-        function submitCheckin() {
+        async function submitCheckin() {
+            if (isSubmitting) return;
+
             if (!selectedYear || !selectedSchool) {
                 document.getElementById('form-error-msg').classList.remove('hidden');
                 return;
@@ -534,32 +543,41 @@
                 return;
             }
 
-            const logs = getLogs();
-            logs.unshift({
-                id: Date.now(),
-                date: today,
-                timestamp: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }),
-                year: selectedYear,
-                school: selectedSchool
-            });
-            saveLogs(logs);
+            const btn = document.getElementById('btn-submit-checkin');
+            const errEl = document.getElementById('form-error-msg');
+            isSubmitting = true;
+            btn.disabled = true;
+            errEl.classList.add('hidden');
 
-            localStorage.setItem(STORAGE_DEVICE_DATE_KEY, today);
-            localStorage.setItem(STORAGE_DEVICE_SCHOOL_KEY, selectedSchool);
+            try {
+                await window.saveCheckinToFirebase({
+                    date: today,
+                    timestamp: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }),
+                    year: selectedYear,
+                    school: selectedSchool
+                });
 
-            // Joyful Mint/Sky/Sun Confetti
-            confetti({
-                particleCount: 85,
-                spread: 70,
-                origin: { y: 0.6 },
-                colors: ['#10B981', '#0EA5E9', '#FACC15', '#34D399', '#38BDF8']
-            });
+                localStorage.setItem(STORAGE_DEVICE_DATE_KEY, today);
+                localStorage.setItem(STORAGE_DEVICE_SCHOOL_KEY, selectedSchool);
 
-            checkDeviceLock();
-            renderLeaderboard();
+                confetti({
+                    particleCount: 85,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#10B981', '#0EA5E9', '#FACC15', '#34D399', '#38BDF8']
+                });
+
+                checkDeviceLock();
+            } catch (err) {
+                console.error("บันทึกข้อมูลลง Firebase ไม่สำเร็จ:", err);
+                errEl.textContent = "❌ บันทึกข้อมูลลง Firebase ไม่สำเร็จ กรุณาตรวจสอบการตั้งค่า Firebase และ Rules";
+                errEl.classList.remove('hidden');
+            } finally {
+                isSubmitting = false;
+                btn.disabled = false;
+            }
         }
 
-        // Countdown to Midnight
         function updateCountdown() {
             const now = new Date();
             const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
@@ -574,7 +592,6 @@
         }
         setInterval(updateCountdown, 1000);
 
-        // View Switcher
         function switchView(viewName) {
             ['checkin', 'leaderboard', 'admin'].forEach(v => {
                 document.getElementById(`view-${v}`).classList.add('hidden');
@@ -596,14 +613,12 @@
             }
         }
 
-        // Render Leaderboard
         function renderLeaderboard() {
-            const logs = getLogs();
-            document.getElementById('total-checkin-badge').textContent = `${logs.length} คน`;
+            document.getElementById('total-checkin-badge').textContent = `${liveLogs.length} คน`;
 
             const counts = {};
             SCHOOLS.forEach(s => counts[s.id] = 0);
-            logs.forEach(l => {
+            liveLogs.forEach(l => {
                 if (counts[l.school] !== undefined) counts[l.school]++;
             });
 
@@ -642,7 +657,6 @@
             }).join('');
         }
 
-        // Admin Gate & Dashboard
         function openAdminGate() {
             document.getElementById('admin-pass-input').value = '';
             document.getElementById('admin-pass-error').classList.add('hidden');
@@ -664,11 +678,10 @@
         }
 
         function renderAdminDashboard() {
-            const logs = getLogs();
             const today = getTodayStr();
-            const todayLogs = logs.filter(l => l.date === today);
+            const todayLogs = liveLogs.filter(l => l.date === today);
 
-            document.getElementById('admin-kpi-total').textContent = logs.length;
+            document.getElementById('admin-kpi-total').textContent = liveLogs.length;
             document.getElementById('admin-kpi-today').textContent = todayLogs.length;
 
             const schoolCounts = {};
@@ -676,7 +689,7 @@
             const yearCounts = {};
             YEARS.forEach(y => yearCounts[y.id] = 0);
 
-            logs.forEach(l => {
+            liveLogs.forEach(l => {
                 if (schoolCounts[l.school] !== undefined) schoolCounts[l.school]++;
                 if (yearCounts[l.year] !== undefined) yearCounts[l.year]++;
             });
@@ -726,31 +739,32 @@
             });
 
             const tbody = document.getElementById('admin-logs-body');
-            if (logs.length === 0) {
+            if (liveLogs.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="3" class="py-6 text-center text-slate-400">ยังไม่มีข้อมูลการเช็คอิน</td></tr>`;
             } else {
-                tbody.innerHTML = logs.slice(0, 20).map(l => `
+                tbody.innerHTML = liveLogs.slice(0, 20).map(l => `
                     <tr>
-                        <td class="py-2.5 px-3 text-slate-500">${l.date} (${l.timestamp})</td>
-                        <td class="py-2.5 px-3 font-medium text-teal-700">${l.year}</td>
-                        <td class="py-2.5 px-3 text-slate-700">${l.school}</td>
+                        <td class="py-2.5 px-3 text-slate-500">${l.date || '-'} (${l.timestamp || '-'})</td>
+                        <td class="py-2.5 px-3 font-medium text-teal-700">${l.year || '-'}</td>
+                        <td class="py-2.5 px-3 text-slate-700">${l.school || '-'}</td>
                     </tr>
                 `).join('');
             }
         }
 
-        function resetAllData() {
-            if (confirm('ยืนยันการล้างข้อมูลการเช็คอินทั้งหมดใช่หรือไม่?')) {
-                localStorage.removeItem(STORAGE_LOGS_KEY);
+        async function resetAllData() {
+            if (!confirm('ยืนยันการล้างข้อมูลการเช็คอินทั้งหมดบน Firebase ใช่หรือไม่?')) return;
+            try {
+                await window.clearAllCheckinsInFirebase();
                 localStorage.removeItem(STORAGE_DEVICE_DATE_KEY);
                 localStorage.removeItem(STORAGE_DEVICE_SCHOOL_KEY);
                 checkDeviceLock();
-                renderAdminDashboard();
-                renderLeaderboard();
+            } catch (err) {
+                console.error("ล้างข้อมูลไม่สำเร็จ:", err);
+                alert("ล้างข้อมูลไม่สำเร็จ กรุณาตรวจสอบสิทธิ์การเขียนบน Firestore");
             }
         }
 
-        // QR Code Modal
         function openQrModal() {
             const currentUrl = encodeURIComponent(window.location.href);
             document.getElementById('qr-image').src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${currentUrl}`;
@@ -761,7 +775,6 @@
             document.getElementById('qr-modal').classList.add('hidden');
         }
 
-        // Init App
         renderFormOptions();
         checkDeviceLock();
         updateCountdown();
